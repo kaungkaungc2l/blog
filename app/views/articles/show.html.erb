@@ -1,0 +1,26 @@
+<%= link_to 'Articles Page', articles_path , class: 'btn' %>
+
+<h1><%= @article.title %></h1>
+
+<p><%= @article.body %></p>
+
+<ul>
+    <li><%= link_to 'Edit', edit_article_path(@article) %></li>
+    <li><%= link_to 'Destroy', article_path(@article), data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %></li>
+</ul>
+
+
+<br>
+<br>
+
+
+<h1>Comments</h1>
+<%= render @article.comments %>
+
+
+<br>
+<br>
+
+
+<h2>Add a comment</h2>
+<%= render 'comments/form' %>
